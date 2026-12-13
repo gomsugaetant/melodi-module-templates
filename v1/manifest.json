@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "cli_version": "v1",
+  "repository": "https://github.com/gomsugaetant/melodi-module-templates",
+  "templates": [
+    {
+      "id": "01_minimal_api",
+      "level": 1,
+      "name": "Minimal API & RBAC",
+      "summary": "Micro-module léger avec routes REST, permissions RBAC, MelodiError, i18n FR/EN et tests unitaires.",
+      "path": "01_minimal_api",
+      "has_frontend": false,
+      "features": [
+        "APIRouter",
+        "RBAC (@require_permission)",
+        "MelodiError & app.error_tracker",
+        "i18n (fr/en)",
+        "unittest"
+      ],
+      "recommended_for": "Connecteurs légers, webhooks, utilitaires métier sans table SQL ni interface."
+    },
+    {
+      "id": "02_crud_api_db",
+      "level": 2,
+      "name": "CRUD API & Base de Données",
+      "summary": "Module de base API-First avec modèle SQLAlchemy préfixé, Read Replica, cache HTTP, VirtualFK before_delete et tests DB.",
+      "path": "02_crud_api_db",
+      "has_frontend": false,
+      "features": [
+        "BaseModuleTables (SQL préfixé)",
+        "Repository (get_read_session)",
+        "Service CRUD + MelodiBusinessError",
+        "@cache_response & @invalidate_cache",
+        "Filter before_delete (VirtualFK)",
+        "unittest SQLite async"
+      ],
+      "recommended_for": "Modules de base / référentiels de données réutilisables par d'autres modules."
+    },
+    {
+      "id": "03_admin_spa",
+      "level": 3,
+      "name": "Admin SPA (MelodiJS + TS/SCSS)",
+      "summary": "Module complet avec CRUD DB + interface d'administration SPA MelodiJS Mobile-First en TypeScript/SCSS, cache client SWR et errorTracker.",
+      "path": "03_admin_spa",
+      "has_frontend": true,
+      "features": [
+        "Tout le niveau 2 (DB + CRUD + Cache)",
+        "SPA MelodiJS (MelodiRouter + MelodiStore)",
+        "TypeScript strict (.ts) & SCSS Mobile-First (.scss)",
+        "Design System (.ds-*) + Squelettes zéro FOUC",
+        "window.melodi.api / cache (SWR) / errorTracker",
+        "Navigation Admin RBAC"
+      ],
+      "recommended_for": "Modules ERP standards avec back-office d'administration moderne."
+    },
+    {
+      "id": "04_business_integrated",
+      "level": 4,
+      "name": "Métier Orchestrateur & Inter-Modules",
+      "summary": "Module métier vertical intégrant d'autres modules (integration_with_module, VirtualFK, Actions/Filters/Events, app.storage, hooks error_tracker).",
+      "path": "04_business_integrated",
+      "has_frontend": true,
+      "features": [
+        "Tout le niveau 3 (Admin SPA + CRUD)",
+        "contracts.py (payloads documentés)",
+        "integration_with_module (contacts/branches)",
+        "Actions, Filters & Events natifs",
+        "register_virtual_fk()",
+        "Stockage fichiers via app.storage",
+        "Hooks error_tracker.collect_context & captured"
+      ],
+      "recommended_for": "Modules métier verticaux orchestrant plusieurs modules de base."
+    },
+    {
+      "id": "05_enterprise_full",
+      "level": 5,
+      "name": "Fullstack Enterprise",
+      "summary": "Architecture complète exploitant tout l'écosystème MELODI : Admin SPA + Portail Public localisé + Tâches Async + Cache L1/Redis + Stockage + Seeder.",
+      "path": "05_enterprise_full",
+      "has_frontend": true,
+      "features": [
+        "Tout le niveau 4 (Inter-modules + Storage + Hooks)",
+        "Portail Public (register_webSite + /lg-fr /lg-en)",
+        "Tâches d'arrière-plan (app.task_manager)",
+        "Cache multi-niveaux (app.cache.aremember + SWR)",
+        "Seeder de démonstration (/seed + action)",
+        "Suite de tests complète (RBAC, CRUD, Hooks, Tasks, ErrorTracking)"
+      ],
+      "recommended_for": "Produits majeurs et applications métier complètes (back-office + portail public)."
+    }
+  ]
+}

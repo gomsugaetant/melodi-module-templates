@@ -1,0 +1,13 @@
+{
+  "name": "__MODULE_SLUG__",
+  "title": "__MODULE_TITLE__",
+  "version": "1.0.0",
+  "description": "__MODULE_DESCRIPTION__",
+  "author": "__MODULE_AUTHOR__",
+  "category": "data",
+  "icon": "database",
+  "depends": [
+    "base"
+  ],
+  "depends_python": []
+}

@@ -1,0 +1,21 @@
+/* Mobile-First styles for __MODULE_SLUG__ */
+.mod-spa {
+  color: var(--ds-text-primary, #111827);
+}
+
+.mod-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ds-text-primary, #111827);
+}
+
+.mod-subtitle {
+  font-size: 0.875rem;
+  color: var(--ds-text-secondary, #6b7280);
+}
+
+@media (min-width: 768px) {
+  .mod-title {
+    font-size: 1.6rem;
+  }
+}

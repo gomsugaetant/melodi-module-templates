@@ -1,0 +1,22 @@
+{
+  "title": "__MODULE_TITLE__",
+  "description": "__MODULE_DESCRIPTION__",
+  "refresh": "Refresh",
+  "new_item": "New",
+  "edit_item": "Edit",
+  "search_placeholder": "Search by code or name...",
+  "items_count": "item(s)",
+  "code": "Code",
+  "name": "Name",
+  "desc_label": "Description",
+  "status": "Status",
+  "actions": "Actions",
+  "active": "Active",
+  "inactive": "Inactive",
+  "edit": "Edit",
+  "delete": "Delete",
+  "cancel": "Cancel",
+  "save": "Save",
+  "empty": "No items found.",
+  "not_found": "Item not found"
+}
