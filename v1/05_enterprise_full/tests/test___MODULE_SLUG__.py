@@ -20,6 +20,9 @@ class _FakeDB:
         async with self._sm() as session:
             yield session
 
+    def get_read_session(self):
+        return self.get_session(read_only=True)
+
 
 class Test__MODULE_PASCAL__Enterprise(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
